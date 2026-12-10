@@ -22,8 +22,6 @@ public class PlayerController : NetworkBehaviour
         //Vi begrænser vores vektor til en længde på 1, så vi ikke bevæger os hurtigere frem, når vi bevæger os diagonalt
         input = Vector3.ClampMagnitude(input, 1f);
 
-        
-
         Camera mainCamera = Camera.main;
 
         //Vi gemmer retningen, som kameraet vender, så vi altid kan bevæge os i den retning, kameraet vender
@@ -31,6 +29,8 @@ public class PlayerController : NetworkBehaviour
         Vector3 right = mainCamera.transform.right;
 
         //Vi sætter y-retningen til 0, så vi ikke bevæger os op eller ned, når kameraet kigger op eller ned
+        forward.y = 0f;
+        right.y = 0f;
 
         //Vi normaliserer vektoren, så vi altid bevæger os lige langt uanset hvor vi kigger hen
         forward.Normalize();
