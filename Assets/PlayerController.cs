@@ -7,7 +7,7 @@ public class PlayerController : NetworkBehaviour
     public float moveSpeed;
     public float gravity = -9.81f;
     public float jumpForce = 5f;
-    public float verticalVelocity;
+    private float verticalVelocity;
     private CharacterController characterController;
     private void Start()
     {
@@ -46,6 +46,11 @@ public class PlayerController : NetworkBehaviour
         if (characterController.isGrounded)
         {
             verticalVelocity = -2f;
+
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                verticalVelocity = jumpForce;
+            }
         }
         else
         {
